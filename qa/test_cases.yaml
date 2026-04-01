@@ -1,0 +1,28 @@
+version: 1
+description: "Учебные автопроверки (простые строки-проверки) для Feedback Assistant"
+
+cases:
+  - id: TC-DEL-001
+    input: "Доставку задержали на 3 дня, никто не предупредил. Очень неприятно."
+    must_include_any:
+      - "извин"
+      - "сожале"
+    expect:
+      topic: "delivery"
+      type: "complaint"
+
+  - id: TC-THX-001
+    input: "Спасибо поддержке — быстро помогли, всё решили!"
+    must_include_any:
+      - "спасибо"
+    expect:
+      type: "thanks"
+
+  - id: TC-SUG-001
+    input: "Хотелось бы, чтобы вы добавили больше вариантов в ассортименте."
+    must_include_any:
+      - "предлож"
+      - "передадим"
+    expect:
+      type: "suggestion"
+
